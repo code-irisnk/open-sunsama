@@ -67,6 +67,10 @@ export interface CalendarEvent {
   attendees?: CalendarEventAttendee[] | null;
   /** Video call join URL (Google Meet, Teams, Zoom). */
   conferenceUrl?: string | null;
+  /** Per-event color from the provider (Google colorId), when it set one. */
+  color?: string | null;
+  /** Provider event type, e.g. "default", "focusTime" (Google only). */
+  eventType?: string | null;
   calendar?: Calendar;
   createdAt: string;
   updatedAt: string;

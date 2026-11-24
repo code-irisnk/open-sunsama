@@ -30,6 +30,10 @@ export interface ExternalEvent {
   attendees: ExternalAttendee[] | null;
   /** Video call join URL (Google Meet, Teams, Zoom), if any. */
   conferenceUrl: string | null;
+  /** Hex color the user picked for this event, if the provider has one. */
+  color: string | null;
+  /** Provider event type ("default", "focusTime", ...); null when unknown. */
+  eventType: string | null;
 }
 
 export type RsvpResponse = 'accepted' | 'declined' | 'tentative';

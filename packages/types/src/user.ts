@@ -23,6 +23,18 @@ export type CalendarViewMode = "day" | "3-day" | "week" | "month";
  * User's display preferences for theme, font, and default home tab.
  * Stored as JSON in the database and synced across devices.
  */
+/** Google Calendar event types a user can choose to show or hide. */
+export const HIDEABLE_EVENT_TYPES = [
+  "focusTime",
+  "outOfOffice",
+  "birthday",
+  "workingLocation",
+] as const;
+export type HideableEventType = (typeof HIDEABLE_EVENT_TYPES)[number];
+
+/** Hidden until the user opts in, since they read as noise next to meetings. */
+export const DEFAULT_HIDDEN_EVENT_TYPES: readonly HideableEventType[] = HIDEABLE_EVENT_TYPES;
+
 export interface UserPreferences {
   /** Theme mode: light, dark, or follow system preference */
   themeMode: "light" | "dark" | "system";
@@ -72,6 +84,12 @@ export interface UserPreferences {
    * struck through) or are hidden. Defaults to true.
    */
   showDeclinedEvents?: boolean;
+
+  /**
+   * Google event types kept off the calendar. Defaults to all of them
+   * (`DEFAULT_HIDDEN_EVENT_TYPES`); an empty array shows everything.
+   */
+  hiddenEventTypes?: HideableEventType[];
 
   /** Whether the timezone was explicitly selected by the user */
   timezoneManuallySet?: boolean;

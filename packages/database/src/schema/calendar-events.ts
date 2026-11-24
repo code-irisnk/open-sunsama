@@ -54,6 +54,10 @@ export const calendarEvents = pgTable('calendar_events', {
   attendees: jsonb('attendees').$type<EventAttendee[]>(),
   conferenceUrl: varchar('conference_url', { length: 1000 }),
 
+  // Per-event color (hex) and provider event type ("default", "focusTime", ...)
+  color: varchar('color', { length: 7 }),
+  eventType: varchar('event_type', { length: 30 }),
+
   // Metadata
   htmlLink: varchar('html_link', { length: 1000 }), // Link to event in provider's UI
   etag: varchar('etag', { length: 255 }), // For change detection

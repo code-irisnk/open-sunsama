@@ -1,4 +1,5 @@
 import * as React from "react";
+import { getEventColor } from "./external-event";
 import { format, isSameDay } from "date-fns";
 import {
   CalendarDays,
@@ -330,7 +331,7 @@ export function CalendarEventDetailSheet({
 
   if (!seenOpenRef.current) return null;
 
-  const color = event?.calendar?.color ?? "#6B7280";
+  const color = event ? getEventColor(event) : "#6B7280";
   const calendarName = event?.calendar?.name ?? "External calendar";
   const canEdit = !!event && !calendarReadOnly;
 

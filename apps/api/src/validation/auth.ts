@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import { emailSchema, passwordSchema } from '@open-sunsama/utils';
+import { HIDEABLE_EVENT_TYPES } from '@open-sunsama/types';
 
 const isIanaTimezone = (timezone: string): boolean => {
   try {
@@ -57,6 +58,7 @@ export const userPreferencesSchema = z.object({
   addTaskPosition: z.enum(["top", "bottom"]).optional(),
   showProjectedTasks: z.boolean().optional(),
   showDeclinedEvents: z.boolean().optional(),
+  hiddenEventTypes: z.array(z.enum(HIDEABLE_EVENT_TYPES)).optional(),
   timezoneManuallySet: z.boolean().optional(),
   showActualTime: z.boolean().optional(),
   workloadCounter: z.enum(["planned", "actual"]).optional(),

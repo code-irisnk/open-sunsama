@@ -355,6 +355,8 @@ export async function upsertEvents(
             etag: event.etag,
             attendees: event.attendees,
             conferenceUrl: event.conferenceUrl,
+            color: event.color,
+            eventType: event.eventType,
             updatedAt: new Date(),
           })
           .where(eq(calendarEvents.id, existingInSlice.id));
@@ -403,6 +405,8 @@ export async function upsertEvents(
             etag: event.etag,
             attendees: event.attendees,
             conferenceUrl: event.conferenceUrl,
+            color: event.color,
+            eventType: event.eventType,
             updatedAt: new Date(),
           })
           .where(eq(calendarEvents.id, misattributed.id));
@@ -428,6 +432,8 @@ export async function upsertEvents(
         etag: event.etag,
         attendees: event.attendees,
         conferenceUrl: event.conferenceUrl,
+        color: event.color,
+        eventType: event.eventType,
       });
     }
   }

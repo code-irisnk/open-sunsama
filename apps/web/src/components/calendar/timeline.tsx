@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui";
 import { TimeBlock, TimeBlockPreview } from "./time-block";
 import { useDragToCreate } from "@/hooks/useDragToCreate";
-import { ExternalEvent, AllDayEvent } from "./external-event";
+import { ExternalEvent, AllDayEvent, getEventColor } from "./external-event";
 import {
   WorkSessionBlock,
   sessionsOnDay,
@@ -490,8 +490,8 @@ export function Timeline({
                 height={dropPreview.height}
                 {...(dragState.block?.color
                   ? { color: dragState.block.color }
-                  : dragState.event?.calendar?.color
-                    ? { color: dragState.event.calendar.color }
+                  : dragState.event
+                    ? { color: getEventColor(dragState.event) }
                     : {})}
               />
             )}

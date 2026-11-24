@@ -13,6 +13,9 @@ import {
   gte,
   lte,
   inArray,
+  notInArray,
+  or,
+  isNull,
   calendars,
   calendarAccounts,
   calendarEvents,
@@ -45,6 +48,7 @@ import {
   type CalendarProvider,
 } from '../services/calendar-providers/index.js';
 import { publishEvent } from '../lib/websocket/index.js';
+import { DEFAULT_HIDDEN_EVENT_TYPES } from '@open-sunsama/types';
 
 const calendarEventsRouter = new Hono<{ Variables: AuthVariables }>();
 calendarEventsRouter.use('*', auth);
@@ -74,11 +78,15 @@ calendarEventsRouter.get(
     const db = getDb();
 
     const [user] = await db
-      .select({ timezone: users.timezone })
+      .select({ timezone: users.timezone, preferences: users.preferences })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
     const userTimezone = user?.timezone || 'UTC';
+    // Rows with no event type (Outlook, iCloud, pre-backfill Google) always show.
+    const hiddenEventTypes: string[] = [
+      ...(user?.preferences?.hiddenEventTypes ?? DEFAULT_HIDDEN_EVENT_TYPES),
+    ];
 
     // Local-day mode when the caller speaks in dates, not instants.
     const dayWindow: LocalDayWindow | null = query.date
@@ -150,6 +158,8 @@ calendarEventsRouter.get(
         htmlLink: calendarEvents.htmlLink,
         attendees: calendarEvents.attendees,
         conferenceUrl: calendarEvents.conferenceUrl,
+        color: calendarEvents.color,
+        eventType: calendarEvents.eventType,
         createdAt: calendarEvents.createdAt,
         updatedAt: calendarEvents.updatedAt,
       })
@@ -158,6 +168,12 @@ calendarEventsRouter.get(
         and(
           eq(calendarEvents.userId, userId),
           inArray(calendarEvents.calendarId, calendarIdFilter),
+          hiddenEventTypes.length > 0
+            ? or(
+                isNull(calendarEvents.eventType),
+                notInArray(calendarEvents.eventType, hiddenEventTypes)
+              )
+            : undefined,
           // Events that overlap with the date range:
           // Event starts before range ends AND event ends after range starts
           lte(calendarEvents.startTime, toDate),
@@ -460,6 +476,8 @@ calendarEventsRouter.post(
         etag: externalEvent.etag,
         attendees: externalEvent.attendees,
         conferenceUrl: externalEvent.conferenceUrl,
+        color: externalEvent.color,
+        eventType: externalEvent.eventType,
       })
       .returning();
 
@@ -679,6 +697,8 @@ calendarEventsRouter.patch(
         etag: updatedExternal.etag,
         attendees: updatedExternal.attendees,
         conferenceUrl: updatedExternal.conferenceUrl,
+        color: updatedExternal.color,
+        eventType: updatedExternal.eventType,
         updatedAt: new Date(),
       })
       .where(eq(calendarEvents.id, eventId))

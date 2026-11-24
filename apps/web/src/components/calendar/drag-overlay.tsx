@@ -1,4 +1,5 @@
 import * as React from "react";
+import { getEventColor } from "./external-event";
 import { format } from "date-fns";
 import { Clock, Calendar, CalendarDays } from "lucide-react";
 import type { Task, TimeBlock, CalendarEvent } from "@open-sunsama/types";
@@ -221,7 +222,7 @@ function EventDragPreview({
 }: EventDragPreviewProps) {
   const isResizing =
     dragType === "resize-event-top" || dragType === "resize-event-bottom";
-  const color = event.calendar?.color ?? "#6B7280";
+  const color = getEventColor(event);
 
   return (
     <div

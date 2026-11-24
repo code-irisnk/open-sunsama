@@ -356,6 +356,8 @@ function buildExternalEventFromComponent(
     // CalDAV ATTENDEE lines aren't parsed yet.
     attendees: null,
     conferenceUrl: null,
+    color: null,
+    eventType: null,
   };
 }
 

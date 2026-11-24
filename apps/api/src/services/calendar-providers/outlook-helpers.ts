@@ -276,6 +276,8 @@ export function parseOutlookEvent(event: OutlookEvent): ExternalEvent | null {
     attendees: parseOutlookAttendees(event),
     conferenceUrl:
       event.onlineMeeting?.joinUrl ?? event.onlineMeetingUrl ?? null,
+    color: null,
+    eventType: null,
   };
 }
 

@@ -31,6 +31,7 @@ export type {
   UserPreferences,
   HomeTabPreference,
   CalendarViewMode,
+  HideableEventType,
   CreateUserInput,
   LoginInput,
   AuthResponse,
@@ -140,6 +141,7 @@ export type {
   RolloverPosition,
 } from "./notification.js";
 export { REMINDER_TIMING_OPTIONS } from "./notification.js";
+export { HIDEABLE_EVENT_TYPES, DEFAULT_HIDDEN_EVENT_TYPES } from "./user.js";
 
 // Attachment types
 export type {

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { getEventColor } from "./external-event";
 import {
   format,
   startOfMonth,
@@ -167,7 +168,7 @@ export function MonthView({
                   kind: "event" as const,
                   id: e.id,
                   title: e.title,
-                  color: e.calendar?.color ?? "#6B7280",
+                  color: getEventColor(e),
                   className: declinedEventClass(e),
                   responseStatus: e.responseStatus,
                   onClick: onExternalEventClick

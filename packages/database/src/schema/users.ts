@@ -13,6 +13,8 @@ export interface UserPreferences {
   homeTab?: "board" | "tasks" | "calendar";
   addTaskPosition?: "top" | "bottom";
   timezoneManuallySet?: boolean;
+  /** Google event types kept off the calendar; see UserPreferences in @open-sunsama/types. */
+  hiddenEventTypes?: Array<"focusTime" | "outOfOffice" | "birthday" | "workingLocation">;
 }
 
 export const users = pgTable('users', {

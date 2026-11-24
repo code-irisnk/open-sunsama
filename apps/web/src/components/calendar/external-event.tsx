@@ -93,10 +93,11 @@ function hexToRgba(hex: string, alpha: number): string {
 }
 
 /**
- * Get color from calendar or default
+ * The event's own color (set per event in Google), else its calendar's,
+ * else gray.
  */
-function getEventColor(event: CalendarEvent): string {
-  return event.calendar?.color || "#6B7280"; // Default gray if no calendar color
+export function getEventColor(event: CalendarEvent): string {
+  return event.color || event.calendar?.color || "#6B7280";
 }
 
 /**

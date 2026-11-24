@@ -36,6 +36,10 @@ export interface GoogleEvent {
   };
   htmlLink?: string;
   etag?: string;
+  /** "default", "focusTime", "outOfOffice", "birthday", "workingLocation", "fromGmail" */
+  eventType?: string;
+  /** Key into Google's 11-color event palette ("1".."11"). */
+  colorId?: string;
 }
 
 export interface GoogleAttendee {
@@ -84,6 +88,25 @@ export function getClientSecret(): string {
   }
   return clientSecret;
 }
+
+/**
+ * Event colors as the Google Calendar UI draws them. The `/colors`
+ * endpoint still serves the older palette, which looks washed out next
+ * to what users see in Google Calendar, so the UI values are pinned here.
+ */
+export const GOOGLE_EVENT_COLORS: Readonly<Record<string, string>> = {
+  '1': '#7986cb', // Lavender
+  '2': '#33b679', // Sage
+  '3': '#8e24aa', // Grape
+  '4': '#e67c73', // Flamingo
+  '5': '#f6bf26', // Banana
+  '6': '#f4511e', // Tangerine
+  '7': '#039be5', // Peacock
+  '8': '#616161', // Graphite
+  '9': '#3f51b5', // Blueberry
+  '10': '#0b8043', // Basil
+  '11': '#d50000', // Tomato
+};
 
 /**
  * Map Google event status to our status type
@@ -173,6 +196,8 @@ export function parseGoogleEvent(event: GoogleEvent): ExternalEvent | null {
       )?.uri ??
       event.hangoutLink ??
       null,
+    color: event.colorId ? (GOOGLE_EVENT_COLORS[event.colorId] ?? null) : null,
+    eventType: event.eventType ?? 'default',
   };
 }
 

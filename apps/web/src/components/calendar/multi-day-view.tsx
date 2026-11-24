@@ -1,4 +1,5 @@
 import type { CalendarCreateAnchor } from "@/hooks/useDragToCreate";
+import { getEventColor } from "./external-event";
 import * as React from "react";
 import {
   format,
@@ -200,7 +201,7 @@ function MultiDayEvent({
   const top = calculateYFromTime(renderStart);
   const durationMins = differenceInMinutes(renderEnd, renderStart);
   const height = (durationMins / 60) * HOUR_HEIGHT;
-  const color = event.calendar?.color ?? "#6B7280";
+  const color = getEventColor(event);
 
   // Split-column geometry: leftmost lane sits at lane/N of column width.
   const widthPct = 100 / layout.columnCount - COLUMN_GAP_PCT;
@@ -642,7 +643,7 @@ export function MultiDayView({
             {/* Spanning bars */}
             {allDaySpans.lanes.flatMap((lane, laneIdx) =>
               lane.map((span) => {
-                const color = span.event.calendar?.color ?? "#6B7280";
+                const color = getEventColor(span.event);
                 const widthPct = (span.length / days.length) * 100;
                 const leftPct = (span.startIdx / days.length) * 100;
                 return (

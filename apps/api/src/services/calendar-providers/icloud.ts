@@ -258,6 +258,8 @@ export class ICloudCalendarProvider implements CalendarProvider {
       etag: response.headers.get('ETag'),
       attendees: null,
       conferenceUrl: null,
+      color: null,
+      eventType: null,
     };
   }
 
@@ -343,6 +345,8 @@ export class ICloudCalendarProvider implements CalendarProvider {
       etag: response.headers.get('ETag') ?? existing.etag,
       attendees: existing.attendees,
       conferenceUrl: existing.conferenceUrl,
+      color: existing.color,
+      eventType: existing.eventType,
     };
   }
 

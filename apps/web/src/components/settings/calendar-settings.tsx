@@ -1,4 +1,6 @@
 import * as React from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { DEFAULT_HIDDEN_EVENT_TYPES, type HideableEventType } from "@open-sunsama/types";
 import { Clock, Loader2, Plus } from "lucide-react";
 import {
   Card,
@@ -18,6 +20,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { formatHourLabel } from "@/lib/time-format";
 import { toast } from "@/hooks/use-toast";
+import { calendarKeys } from "@/lib/query-keys";
 import {
   useCalendarAccounts,
   useCalendars,
@@ -125,13 +128,47 @@ function WorkingHoursCard() {
   );
 }
 
+const EVENT_TYPE_OPTIONS: Array<{
+  type: HideableEventType;
+  label: string;
+  description: string;
+}> = [
+  { type: "focusTime", label: "Focus time", description: "Blocks Google creates to protect your focus" },
+  { type: "outOfOffice", label: "Out of office", description: "Time off and absences" },
+  { type: "birthday", label: "Birthdays", description: "Birthday and anniversary entries" },
+  { type: "workingLocation", label: "Working location", description: "Home, office or other location for the day" },
+];
+
 function CalendarDisplayCard() {
   const { user, updateUser } = useAuth();
+  const queryClient = useQueryClient();
   const [isSaving, setIsSaving] = React.useState(false);
 
   const showDeclinedEvents = user?.preferences?.showDeclinedEvents ?? true;
   const showProjectedTasks = user?.preferences?.showProjectedTasks ?? true;
   const showActualTime = user?.preferences?.showActualTime ?? true;
+
+  const hiddenEventTypes = user?.preferences?.hiddenEventTypes ?? DEFAULT_HIDDEN_EVENT_TYPES;
+
+  // The server filters these types, so the cached events must be refetched.
+  const setEventTypeShown = async (type: HideableEventType, shown: boolean, label: string) => {
+    const next = shown
+      ? hiddenEventTypes.filter((t) => t !== type)
+      : [...hiddenEventTypes.filter((t) => t !== type), type];
+    setIsSaving(true);
+    try {
+      await updateUser({
+        preferences: {
+          ...(user?.preferences ?? { themeMode: "system" as const, colorTheme: "default", fontFamily: "geist" }),
+          hiddenEventTypes: next,
+        },
+      });
+      await queryClient.invalidateQueries({ queryKey: calendarKeys.all });
+      toast({ title: shown ? `${label} shown` : `${label} hidden` });
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const savePreference = async (
     key: "showDeclinedEvents" | "showProjectedTasks" | "showActualTime",
@@ -214,6 +251,28 @@ function CalendarDisplayCard() {
             }
             disabled={isSaving}
           />
+        </div>
+        <div className="space-y-3 border-t pt-4">
+          <div className="space-y-0.5">
+            <p className="text-sm font-medium">Google Calendar event types</p>
+            <p className="text-sm text-muted-foreground">
+              Choose which special Google events appear on your calendar
+            </p>
+          </div>
+          {EVENT_TYPE_OPTIONS.map(({ type, label, description }) => (
+            <div key={type} className="flex items-center justify-between gap-4">
+              <div className="space-y-0.5">
+                <Label htmlFor={`show-event-type-${type}`}>Show {label.toLowerCase()}</Label>
+                <p className="text-sm text-muted-foreground">{description}</p>
+              </div>
+              <Switch
+                id={`show-event-type-${type}`}
+                checked={!hiddenEventTypes.includes(type)}
+                onCheckedChange={(checked) => setEventTypeShown(type, checked, label)}
+                disabled={isSaving}
+              />
+            </div>
+          ))}
         </div>
       </CardContent>
     </Card>
