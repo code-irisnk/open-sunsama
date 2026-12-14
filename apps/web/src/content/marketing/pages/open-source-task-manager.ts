@@ -128,7 +128,7 @@ export const openSource = {
 
 export default defineMarketingPage({
   path: "/open-source-task-manager",
-  updated: "2026-09-24",
+  updated: "2026-12-13",
   seo: {
     title: "Open Source Task Manager and Daily Planner",
     description:
@@ -142,7 +142,7 @@ export default defineMarketingPage({
     title: "The open-source task manager that plans your day",
     accent: "that plans your day",
     answer:
-      "Open Sunsama is an open-source task manager and daily planner. Plan your day on a board, block time next to your meetings, and run it on your own server with one command.",
+      "Open Sunsama is an open-source task manager and daily planner you can self-host with 1 Docker Compose command, with 51 MCP tools for Claude and ChatGPT and 2-way sync across Google, Outlook, and iCloud calendars.",
     media: {
       clip: "week-plan",
       alt: "Tasks dragged between days on the Open Sunsama board",

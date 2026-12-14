@@ -63,7 +63,7 @@ export const day: DayEntry[] = [
 
 export default defineMarketingPage({
   path: "/for/adhd",
-  updated: "2026-09-24",
+  updated: "2026-12-13",
   seo: {
     title: "ADHD Planner App for Time Blindness and Overwhelm",
     description:
@@ -77,7 +77,7 @@ export default defineMarketingPage({
     title: "An ADHD planner app that forgives a bad day",
     accent: "forgives a bad day",
     answer:
-      "Open Sunsama is an ADHD-friendly daily planner for a calm, realistic day. You pick a few tasks, see how long they take, and work on one at a time. Anything you don't finish rolls to tomorrow.",
+      "Open Sunsama is an ADHD-friendly daily planner for a calm, realistic day. Pick 3–5 tasks, see their total duration in minutes, and focus on 1 task at a time—unfinished work rolls automatically to tomorrow.",
     media: {
       clip: "plan-day",
       alt: "Tasks dragged from the backlog into Today on the Open Sunsama board, with time estimates",

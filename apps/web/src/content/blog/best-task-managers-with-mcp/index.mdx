@@ -2,7 +2,7 @@ export const frontmatter = {
   title: "Best Task Managers With MCP for Claude and ChatGPT (2026)",
   description: "Which to-do apps have a real MCP server in 2026? We checked Todoist, Sunsama, TickTick, Akiflow, Open Sunsama and more: URLs, setup, what the AI can do.",
   date: "2026-09-24",
-  updated: "2026-11-23",
+  updated: "2026-12-13",
   author: "Open Sunsama Team",
   tags: ["mcp", "ai", "claude", "chatgpt", "task-management", "comparison"],
   readingTime: 11,
@@ -51,7 +51,7 @@ We build Open Sunsama, so we put it first — here is why, and where others fit 
 
 ## Quick answer: the best MCP task manager for each job
 
-- **Best overall:** [Open Sunsama](/features/ai-integration). 47 tools for tasks, subtasks, time blocks, Ideas boards and your synced meetings, plus a REST API and self-hosting. Your AI can plan your whole day.
+- **Best overall:** [Open Sunsama](/features/ai-integration). Hosted OAuth 2.1 MCP server (`https://api.opensunsama.com/mcp`, Glama A-rated) with 51 tools for tasks, projects, subtasks, time blocks, Ideas boards and your synced meetings, plus a REST API and Docker self-hosting. Your AI can plan your whole day.
 - **Best for a simple to-do list:** [Todoist](https://www.todoist.com). Official server at `ai.todoist.net/mcp`, works on its Beginner plan.
 - **Best for a guided daily planner with many integrations:** [Sunsama](https://www.sunsama.com). Official MCP server, included in the Pro plan.
 - **Best for tasks plus habits and focus stats:** [TickTick](https://ticktick.com). Its server can read habits and focus records too.
@@ -65,7 +65,7 @@ Here is what each app offers today. "Official" means the company runs the server
 
 | App | Official MCP server | Server URL | What your AI can reach | Public REST API | Self-host |
 | --- | --- | --- | --- | --- | --- |
-| Open Sunsama | Yes | `https://api.opensunsama.com/mcp` | Tasks, subtasks, time blocks, synced meetings (read-only) | Yes, with API keys | Yes (Docker) |
+| Open Sunsama | Yes (51 tools) | `https://api.opensunsama.com/mcp` | Tasks, projects, subtasks, time blocks, Ideas boards, synced meetings (read-only) | Yes, with API keys | Yes (Docker) |
 | Todoist | Yes | `https://ai.todoist.net/mcp` | Tasks, projects, activity log | Yes | No |
 | Sunsama | Yes | `https://api.sunsama.com/mcp` | Tasks, notes, channels, comments | No | No |
 | TickTick | Yes | `https://mcp.ticktick.com` | Tasks, lists, habits, focus records | Yes (narrow) | No |
@@ -103,7 +103,7 @@ Most servers here use OAuth. You sign in on the app's own page, and the AI gets 
 
 **What it does well:** Open Sunsama is an open-source daily planner with a hosted MCP server at `https://api.opensunsama.com/mcp`. You paste the URL, sign in with OAuth and click **Allow access**. It works in Claude (web, desktop, mobile and Claude Code), ChatGPT, Cursor, VS Code and any other MCP client.
 
-The server has 47 tools. Your AI can list and create tasks, add subtasks, move work between days and reorder a day.
+The server has 51 tools (9 for tasks, 4 for projects, 7 for time blocks, 1 for synced calendar events, 23 for Ideas boards, 5 for subtasks, and 2 for your profile). Your AI can list and create tasks, group them into projects, add subtasks, move work between days and reorder a day.
 
 <Clip id="plan-day" caption="Drag tasks from the backlog into Today. Your AI can move them the same way." />
 

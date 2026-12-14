@@ -62,7 +62,7 @@ export const day: DayEntry[] = [
 
 export default defineMarketingPage({
   path: "/for/remote-workers",
-  updated: "2026-09-24",
+  updated: "2026-12-13",
   seo: {
     title: "Daily Planner for Remote Workers: Log Off on Time",
     description:
@@ -76,7 +76,7 @@ export default defineMarketingPage({
     title: "The daily planner for remote workers who log off on time",
     accent: "who log off on time",
     answer:
-      "Open Sunsama is a daily planner for remote workers. Your tasks and your meetings sit in one view, you block time for real work between calls, and at the end of the day the rest rolls to tomorrow.",
+      "Open Sunsama is a daily planner for remote workers that puts tasks and 2-way synced Google, Outlook, and iCloud meetings in 1 view. Block focused hours between calls, and let unfinished tasks roll to tomorrow when you log off.",
     media: {
       clip: "time-block",
       alt: "A task dragged onto the day calendar next to meetings in Open Sunsama, then resized",

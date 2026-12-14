@@ -140,7 +140,7 @@ export const day: DayEntry[] = [
 
 export default defineMarketingPage({
   path: "/for/developers",
-  updated: "2026-09-24",
+  updated: "2026-12-13",
   seo: {
     title: "Task Manager for Developers: API, MCP, Keyboard",
     description:
@@ -154,7 +154,7 @@ export default defineMarketingPage({
     title: "A task manager for developers, with an API and MCP",
     accent: "with an API and MCP",
     answer:
-      "Open Sunsama is an open-source task manager and daily planner for developers. Drive it from the keyboard, script it with the REST API, and let Claude Code or Cursor plan with you over MCP.",
+      "Open Sunsama is an open-source task manager and daily planner for developers: Cmd+K and single-key shortcuts, a REST API with scoped keys, 51 MCP tools over OAuth 2.1 for Claude Code and Cursor, and 1-command Docker self-hosting.",
     media: {
       clip: "command-palette",
       alt: "Pressing Cmd+K in Open Sunsama to search tasks and jump to a day",

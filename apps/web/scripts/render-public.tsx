@@ -49,7 +49,7 @@ export async function renderPublicPages() {
         title: page.seo.title,
         description: page.seo.description,
         path: page.path,
-        dateModified: "2026-12-07",
+        dateModified: page.path === "/" ? "2026-12-13" : "2026-12-07",
       });
     }
     // Presentation-only styles include entrance animations that start invisible.
