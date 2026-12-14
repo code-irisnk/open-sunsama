@@ -122,7 +122,7 @@ export const ACCESS_LABEL: Record<ToolAccess, string> = {
 
 export default defineMarketingPage({
   path: "/features/ai-integration",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "AI Daily Planner That Works With Claude and ChatGPT",
     description:
@@ -136,7 +136,7 @@ export default defineMarketingPage({
     title: "The AI daily planner that works with any agent",
     accent: "works with any agent",
     answer:
-      "Open Sunsama is an AI daily planner you run with the agent you already use. Paste one URL into Claude, ChatGPT, Cursor or any MCP client, sign in, and ask it to plan your day.",
+      "Open Sunsama is an AI daily planner with 51 hosted MCP tools behind 1 OAuth 2.1 URL (https://api.opensunsama.com/mcp). Connect Claude, ChatGPT, Cursor, or Claude Code in under 2 minutes and let your agent manage tasks, projects, and time blocks.",
     media: {
       clip: "ai-plan",
       alt: "Claude plans the afternoon over MCP while tasks and time blocks appear live in Open Sunsama",
@@ -144,7 +144,7 @@ export default defineMarketingPage({
     chips: [
       { tone: "agent", title: "Claude connected", detail: "Blocked 3 tasks around your meetings" },
       { tone: "block", title: "Deep work: Q4 roadmap", detail: "9:30 - 11:00 AM" },
-      { tone: "timer", title: "47 tools", detail: "Tasks, time blocks, Ideas, meetings" },
+      { tone: "timer", title: "51 tools", detail: "Tasks, projects, time blocks, Ideas, meetings" },
     ],
     secondary: { video: "ai", label: "Watch the AI demo" },
   },
@@ -157,14 +157,14 @@ export default defineMarketingPage({
       heading: "An AI daily planner here means your own agent plans with your real data",
       body: [
         "Open Sunsama is an AI daily planner that works with Claude, ChatGPT, Cursor and any other MCP client. There is no AI of our own to learn. You connect the agent you already talk to.",
-        "It is also an MCP task manager. One hosted server gives your agent 47 tools for tasks, subtasks, time blocks, Ideas boards and your synced meetings.",
+        "It is also an MCP task manager. One hosted server gives your agent 51 tools for tasks, projects, subtasks, time blocks, Ideas boards and your synced meetings.",
         "You stay in charge. Every change shows up live in the app, calendar events are read-only, and you can cut off an agent in one click.",
       ],
       pointsTitle: "In short",
       points: [
         "One URL: https://api.opensunsama.com/mcp",
         "Works in Claude, ChatGPT, Claude Code, Cursor and VS Code.",
-        "47 tools for tasks, subtasks, time blocks, Ideas boards and meetings.",
+        "51 tools for tasks, projects, subtasks, time blocks, Ideas boards and meetings.",
         "OAuth sign-in: your agent never sees your password.",
         "Meetings are read-only. Deletes are flagged, so apps ask first.",
       ],
@@ -242,8 +242,8 @@ export default defineMarketingPage({
     {
       kind: "custom",
       id: "tools",
-      eyebrow: "All 47 tools",
-      heading: "Your agent gets 47 tools, and your meetings stay read-only",
+      eyebrow: "All 51 tools",
+      heading: "Your agent gets 51 tools, and your meetings stay read-only",
       lead: "Each tool is marked read, change or delete. Apps like Claude and ChatGPT use those marks to ask you before a delete.",
       body: TOOL_GROUPS.map(
         (group) =>
@@ -497,7 +497,7 @@ export default defineMarketingPage({
   software: {
     featureList: [
       "Hosted MCP server at https://api.opensunsama.com/mcp",
-      "47 MCP tools for tasks, subtasks, time blocks, Ideas boards and calendar events",
+      "51 MCP tools for tasks, projects, subtasks, time blocks, Ideas boards and calendar events",
       "OAuth 2.1 sign-in for Claude, ChatGPT, Cursor and any MCP client",
       "Read-only access to Google, Outlook and iCloud events",
       "Local MCP server with API keys",

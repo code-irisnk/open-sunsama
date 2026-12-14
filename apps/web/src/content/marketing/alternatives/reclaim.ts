@@ -51,7 +51,7 @@ export const extras: AlternativeExtras = { verdict, giveUps };
 
 export default defineMarketingPage({
   path: "/alternative/reclaim",
-  updated: "2026-12-07",
+  updated: "2026-12-14",
   seo: {
     title: "Reclaim.ai Alternative: Open Source, Any AI Agent",
     description:
@@ -65,7 +65,7 @@ export default defineMarketingPage({
     title: "The open-source Reclaim alternative",
     accent: "Reclaim alternative",
     answer:
-      "Open Sunsama is an open-source Reclaim.ai alternative with 2-way sync across 3 calendars (Google, Outlook and iCloud) and 47 MCP tools for Claude, ChatGPT or Cursor. Place time blocks next to your meetings, or ask your AI agent to plan them, and self-host with 1 Docker Compose command.",
+      "Open Sunsama is an open-source Reclaim.ai alternative with 2-way sync across 3 calendars (Google, Outlook and iCloud) and 51 MCP tools for Claude, ChatGPT or Cursor. Place time blocks next to your meetings, or ask your AI agent to plan them, and self-host with 1 Docker Compose command.",
     media: {
       clip: "time-block",
       alt: "A task dragged onto Open Sunsama's day calendar next to meetings, then resized to fit",

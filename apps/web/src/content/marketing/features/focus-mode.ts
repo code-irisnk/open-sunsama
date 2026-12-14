@@ -9,7 +9,7 @@ import { defineMarketingPage } from "../types";
 
 export default defineMarketingPage({
   path: "/features/focus-mode",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "Focus Mode App With a Timer on Every Task",
     description:
@@ -23,7 +23,7 @@ export default defineMarketingPage({
     title: "The focus mode app built into your daily plan",
     accent: "built into your daily plan",
     answer:
-      "Open Sunsama's focus mode opens one task full screen with a timer. It counts your real time against your estimate, so you finish the day knowing planned vs actual.",
+      "Open Sunsama's focus mode opens 1 task full screen with a live timer, tracking actual minutes against your estimate across every focus session.",
     media: {
       clip: "focus",
       alt: "A task opened in Open Sunsama focus mode, with the timer started next to its estimate",
@@ -180,7 +180,7 @@ export default defineMarketingPage({
       heading: "Your AI agent can read planned vs actual and plan tomorrow",
       lead: "Connect Claude, ChatGPT, Cursor or any MCP client with one URL. Your agent sees each task's estimate and real time.",
       body: [
-        "Open Sunsama has a hosted MCP server with 47 tools. Tasks come back with their estimate and actual minutes, so your agent can spot the tasks you always underestimate.",
+        "Open Sunsama has a hosted MCP server with 51 tools. Tasks come back with their estimate and actual minutes, so your agent can spot the tasks you always underestimate.",
         "Ask it to plan tomorrow with that in mind. It creates focus blocks around your meetings, and you can drag any of them.",
       ],
       prompts: [

@@ -266,7 +266,7 @@ Switching from another tool? Read the comparisons: [Sunsama](https://opensunsama
 
 ## 🛠️ MCP tools
 
-47 tools, available through the hosted connector and the local server:
+51 tools, available through the hosted connector and the local server:
 
 | Category | Tools |
 | --- | --- |
@@ -357,7 +357,7 @@ DEMO_API_URL=http://localhost:3001 DEMO_PASSWORD='Choose-a-strong-1' bun run scr
 | --- | --- |
 | **Frontend** | React 19, Vite, TanStack Router + Query, Tailwind CSS, Radix UI, Tiptap |
 | **Backend** | Hono 4, Drizzle ORM, PostgreSQL, PG Boss jobs, Zod, OAuth 2.1 authorization server |
-| **AI** | Model Context Protocol (Streamable HTTP + stdio), 47 annotated tools |
+| **AI** | Model Context Protocol (Streamable HTTP + stdio), 51 annotated tools |
 | **Desktop / mobile** | Tauri 2, Expo |
 | **Infra** | Bun workspaces, Turborepo, Docker, Railway |
 
@@ -417,7 +417,7 @@ Add <code>https://api.opensunsama.com/mcp</code> as a custom connector in Claude
 <details>
 <summary><b>What is MCP?</b></summary>
 <br />
-The <a href="https://modelcontextprotocol.io">Model Context Protocol</a> is an open standard for connecting AI assistants to tools and data. Open Sunsama's MCP server gives assistants 47 tools to read and update your tasks, subtasks, time blocks, and Ideas boards, and to read your synced calendar events.
+The <a href="https://modelcontextprotocol.io">Model Context Protocol</a> is an open standard for connecting AI assistants to tools and data. Open Sunsama's MCP server gives assistants 51 tools to read and update your tasks, projects, subtasks, time blocks, and Ideas boards, and to read your synced calendar events.
 </details>
 
 <details>
