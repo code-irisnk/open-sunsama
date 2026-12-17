@@ -8,7 +8,7 @@ import SecurityPage from "../src/routes/security";
 import TermsPage from "../src/routes/terms";
 import { SEO_CONFIGS } from "../src/hooks/useSEO";
 import { FAQS as homeFaqs } from "../src/components/landing/faq-section";
-import { faqPageJsonLd, videoObjectJsonLd } from "../src/lib/structured-data";
+import { faqPageJsonLd, videoObjectJsonLd, webPageJsonLd } from "../src/lib/structured-data";
 import { plainText } from "../src/content/marketing/types";
 import { BLOG_MEDIA } from "../src/lib/blog-media";
 
@@ -43,6 +43,14 @@ export async function renderPublicPages() {
         const video = BLOG_MEDIA.videos[id];
         if (video) jsonLd[`video-schema-${id}`] = videoObjectJsonLd(video);
       }
+    }
+    if (page.path === "/" || page.path === "/alternative/sunsama") {
+      jsonLd["webpage-schema"] = webPageJsonLd({
+        title: page.seo.title,
+        description: page.seo.description,
+        path: page.path,
+        dateModified: page.path === "/" ? "2026-12-13" : "2026-12-07",
+      });
     }
     // Presentation-only styles include entrance animations that start invisible.
     // The no-JS copy stays readable and uses the exact same component text.

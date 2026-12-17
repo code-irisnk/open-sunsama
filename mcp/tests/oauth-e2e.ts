@@ -293,7 +293,7 @@ async function main() {
   check("connected after auth", client.getServerVersion()?.name === "open-sunsama", client.getServerVersion());
 
   const { tools } = await client.listTools();
-  check("lists all 47 tools", tools.length === 47, tools.length);
+  check("lists all 51 tools", tools.length === 51, tools.length);
   check("OAuth grant includes ideas scopes", ["ideas:read", "ideas:write"].every((s) => provider.savedTokens?.scope?.split(" ").includes(s)), provider.savedTokens?.scope);
   check("every Ideas tool declares its OAuth scope", tools.filter((t) => t.name.includes("idea")).length === 23 && tools.filter((t) => t.name.includes("idea")).every((t) => JSON.stringify(t._meta?.securitySchemes).includes("ideas:")));
   check("delete_idea_board is destructive", tools.find((t) => t.name === "delete_idea_board")?.annotations?.destructiveHint === true);

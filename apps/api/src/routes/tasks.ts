@@ -9,7 +9,6 @@ import {
   getDb,
   eq,
   and,
-  lt,
   isNull,
   isNotNull,
   desc,
@@ -21,7 +20,12 @@ import {
   sql,
   notificationPreferences,
 } from "@open-sunsama/database";
-import { users, rolloverLogs } from "@open-sunsama/database/schema";
+import {
+  users,
+  rolloverLogs,
+  type RolloverDestination,
+  type RolloverPosition,
+} from "@open-sunsama/database/schema";
 import { NotFoundError, uuidSchema } from "@open-sunsama/utils";
 import { auth, requireScopes, type AuthVariables } from "../middleware/auth.js";
 import {
@@ -40,9 +44,11 @@ import {
   logWorkSession,
 } from "../lib/timer-service.js";
 import { moveBlocksWithTasks } from "../services/task-blocks.js";
+import { assertProjectOwned } from "../services/projects.js";
 import { format, subDays } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import { getPgBoss, JOBS } from "../lib/pgboss.js";
+import { rolloverUserTasks } from "../workers/rollover/batch-processor.js";
 
 const tasksRouter = new Hono<{ Variables: AuthVariables }>();
 tasksRouter.use("*", auth);
@@ -72,6 +78,9 @@ tasksRouter.get(
     else if (filters.backlog === "false")
       conditions.push(isNotNull(tasks.scheduledDate));
     if (filters.priority) conditions.push(eq(tasks.priority, filters.priority));
+    if (filters.projectId === "none") conditions.push(isNull(tasks.projectId));
+    else if (filters.projectId)
+      conditions.push(eq(tasks.projectId, filters.projectId));
     if (filters.search) {
       // Every whitespace-separated term must appear in the title or the notes,
       // so "web analytics" matches a title where the words aren't adjacent.
@@ -197,6 +206,7 @@ tasksRouter.post(
     const userId = c.get("userId");
     const data = c.req.valid("json");
     const db = getDb();
+    await assertProjectOwned(userId, data.projectId);
 
     let position = data.position;
     if (position === undefined) {
@@ -225,6 +235,7 @@ tasksRouter.post(
         estimatedMins: data.estimatedMins ?? null,
         priority: data.priority ?? "P2",
         position,
+        projectId: data.projectId ?? null,
       })
       .returning();
 
@@ -345,6 +356,7 @@ tasksRouter.patch(
     const userId = c.get("userId");
     const { id } = c.req.valid("param");
     const updates = c.req.valid("json");
+    await assertProjectOwned(userId, updates.projectId);
     return withTimerTransition(getDb(), userId, async (db, publishEvent) => {
 
       const [existing] = await db
@@ -369,6 +381,8 @@ tasksRouter.patch(
       if (updates.position !== undefined) updateData.position = updates.position;
       if (updates.subtasksHidden !== undefined)
         updateData.subtasksHidden = updates.subtasksHidden;
+      if (updates.projectId !== undefined)
+        updateData.projectId = updates.projectId;
       let timerStopped: number | null = null;
       if (updates.actualMins !== undefined) {
         // A typed actual time replaces what the timer logged; a running timer
@@ -799,27 +813,19 @@ tasksRouter.post("/rollover", requireScopes("tasks:write"), async (c) => {
     .where(eq(notificationPreferences.userId, userId))
     .limit(1);
 
-  const rolloverDestination = prefs?.rolloverDestination || "backlog";
-  const rolloverPosition = prefs?.rolloverPosition || "top";
+  const rolloverDestination = (prefs?.rolloverDestination ||
+    "backlog") as RolloverDestination;
+  const rolloverPosition = (prefs?.rolloverPosition ||
+    "top") as RolloverPosition;
 
-  // Find incomplete tasks scheduled before today
-  const incompleteTasks = await db
-    .select({
-      id: tasks.id,
-      title: tasks.title,
-      scheduledDate: tasks.scheduledDate,
-    })
-    .from(tasks)
-    .where(
-      and(
-        eq(tasks.userId, userId),
-        lt(tasks.scheduledDate, todayInTz),
-        isNull(tasks.completedAt),
-        isNotNull(tasks.scheduledDate)
-      )
-    );
+  const { rolledTaskIds, newScheduledDate } = await rolloverUserTasks(db, {
+    userId,
+    targetDate: todayInTz,
+    destination: rolloverDestination,
+    position: rolloverPosition,
+  });
 
-  if (incompleteTasks.length === 0) {
+  if (rolledTaskIds.length === 0) {
     return c.json({
       success: true,
       message: "No tasks to rollover",
@@ -827,63 +833,20 @@ tasksRouter.post("/rollover", requireScopes("tasks:write"), async (c) => {
     });
   }
 
-  // Determine new scheduled date based on destination
-  const newScheduledDate =
-    rolloverDestination === "next_day" ? todayInTz : null;
-
-  // Get position bounds for the target destination
-  const [positionBounds] = await db
-    .select({
-      minPos: sql<number>`COALESCE(MIN(${tasks.position}), 0)`,
-      maxPos: sql<number>`COALESCE(MAX(${tasks.position}), 0)`,
-    })
-    .from(tasks)
-    .where(
-      and(
-        eq(tasks.userId, userId),
-        newScheduledDate
-          ? eq(tasks.scheduledDate, newScheduledDate)
-          : isNull(tasks.scheduledDate)
-      )
-    );
-
-  const POSITION_GAP = 1000;
-  const basePosition =
-    rolloverPosition === "top"
-      ? (positionBounds?.minPos ?? 0) -
-        incompleteTasks.length * POSITION_GAP -
-        POSITION_GAP
-      : (positionBounds?.maxPos ?? 0) + POSITION_GAP;
-
-  // Update all tasks
-  const taskIds = incompleteTasks.map((t) => t.id);
-  await Promise.all(
-    taskIds.map((taskId, index) =>
-      db
-        .update(tasks)
-        .set({
-          scheduledDate: newScheduledDate,
-          position: basePosition + index * POSITION_GAP,
-          updatedAt: new Date(),
-        })
-        .where(eq(tasks.id, taskId))
-    )
-  );
-
   // Publish realtime events
-  for (const task of incompleteTasks) {
+  for (const taskId of rolledTaskIds) {
     publishEvent(userId, "task:updated", {
-      taskId: task.id,
+      taskId,
       scheduledDate: newScheduledDate,
     });
   }
 
   return c.json({
     success: true,
-    message: `Rolled over ${incompleteTasks.length} tasks`,
+    message: `Rolled over ${rolledTaskIds.length} tasks`,
     data: {
-      tasksRolledOver: incompleteTasks.length,
-      taskIds,
+      tasksRolledOver: rolledTaskIds.length,
+      taskIds: rolledTaskIds,
       destination: rolloverDestination,
       position: rolloverPosition,
       timezone,

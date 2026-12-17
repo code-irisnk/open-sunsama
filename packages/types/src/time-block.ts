@@ -19,6 +19,9 @@ export interface TimeBlock {
   /** ID of the task associated with this time block (optional) */
   taskId: string | null;
 
+  /** Completion timestamp of the linked task, if any. Null when incomplete or standalone. */
+  taskCompletedAt?: Date | null;
+
   /** Title/label for the time block */
   title: string;
 

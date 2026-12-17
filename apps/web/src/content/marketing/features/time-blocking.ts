@@ -8,7 +8,7 @@ import { defineMarketingPage } from "../types";
 
 export default defineMarketingPage({
   path: "/features/time-blocking",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "Time Blocking App That Fits Your Real Calendar",
     description:
@@ -22,7 +22,7 @@ export default defineMarketingPage({
     title: "The time blocking app for your real calendar",
     accent: "for your real calendar",
     answer:
-      "Open Sunsama is an open-source time blocking app. Drag a task onto your calendar, right next to your meetings, or let any AI agent plan the day for you.",
+      "Open Sunsama is an open-source time blocking app with 2-way sync across 3 calendars (Google, Outlook, and iCloud) and 51 MCP tools. Drag a task onto your calendar next to your meetings, or let Claude or ChatGPT plan the day.",
     media: {
       clip: "time-block",
       alt: "A task dragged from the list onto the day calendar in Open Sunsama, then resized to fit",
@@ -150,7 +150,7 @@ export default defineMarketingPage({
       heading: "Claude, ChatGPT or any AI agent can time-block your day",
       lead: "Paste one URL into your AI app and sign in. Your agent sees your meetings and tasks together, then creates time blocks around them.",
       body: [
-        "Open Sunsama has a hosted MCP server with 47 tools. Your agent can read your calendar events, but it can't change them. It only adds and moves your tasks and time blocks.",
+        "Open Sunsama has a hosted MCP server with 51 tools. Your agent can read your calendar events, but it can't change them. It only adds and moves your tasks and time blocks.",
         "You stay in charge. Every block the agent makes shows up live on your calendar, and you can drag it anywhere.",
       ],
       prompts: [

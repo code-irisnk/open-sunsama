@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-query";
 import type {
   Task,
+  TimeBlock,
   CreateTaskInput,
   UpdateTaskInput,
   TaskFilterInput,
@@ -18,6 +19,26 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { trackGoal } from "@/lib/analytics";
 import { taskKeys, timeBlockKeys } from "@/lib/query-keys";
+
+function syncTaskCompletionInTimeBlocks(
+  qc: QueryClient,
+  taskId: string,
+  completedAt: Date | null
+) {
+  qc.setQueriesData<TimeBlock[]>(
+    { queryKey: timeBlockKeys.lists() },
+    (old) => {
+      if (!old) return old;
+      let changed = false;
+      const next = old.map((block) => {
+        if (block.taskId !== taskId) return block;
+        changed = true;
+        return { ...block, taskCompletedAt: completedAt };
+      });
+      return changed ? next : old;
+    }
+  );
+}
 
 /**
  * Write an authoritative task into every cache that can hold it: the detail
@@ -32,6 +53,7 @@ function writeTaskToCaches(qc: QueryClient, task: Task) {
   qc.setQueriesData<Task[]>({ queryKey: taskKeys.lists() }, (old) =>
     old ? old.map((t) => (t.id === task.id ? task : t)) : old
   );
+  syncTaskCompletionInTimeBlocks(qc, task.id, task.completedAt ?? null);
   qc.setQueriesData(
     { queryKey: ["tasks", "search", "infinite"] },
     (old: unknown) => {
@@ -251,6 +273,7 @@ export function useCreateTask() {
         position: Number.MAX_SAFE_INTEGER,
         completedAt: null,
         subtasksHidden: false,
+        projectId: data.projectId ?? null,
         seriesId: null,
         seriesInstanceNumber: null,
         timerStartedAt: null,
@@ -793,8 +816,15 @@ export function useCompleteTask() {
       // Log the completion on the day it actually happened: if the task was
       // scheduled for a different day (e.g. tomorrow), move it to today so it
       // lands in today's Done list rather than staying on its planned day.
+      // Recurring instances stay on their scheduled occurrence date so
+      // completing an upcoming occurrence never duplicates or collides with
+      // today's instance of the same series.
       const today = format(new Date(), "yyyy-MM-dd");
-      if (completedTask.scheduledDate && completedTask.scheduledDate !== today) {
+      if (
+        !completedTask.seriesId &&
+        completedTask.scheduledDate &&
+        completedTask.scheduledDate !== today
+      ) {
         return await api.tasks.update(id, { scheduledDate: today });
       }
       return completedTask;
@@ -805,6 +835,7 @@ export function useCompleteTask() {
       await queryClient.cancelQueries({
         queryKey: ["tasks", "search", "infinite"],
       });
+      await queryClient.cancelQueries({ queryKey: timeBlockKeys.lists() });
 
       const previousTask = queryClient.getQueryData<Task>(taskKeys.detail(id));
       const previousQueries = queryClient.getQueriesData<Task[]>({
@@ -813,6 +844,9 @@ export function useCompleteTask() {
       const previousInfiniteQueries = queryClient.getQueriesData({
         queryKey: ["tasks", "search", "infinite"],
       });
+      const previousTimeBlockQueries = queryClient.getQueriesData<TimeBlock[]>({
+        queryKey: timeBlockKeys.lists(),
+      });
 
       const optimisticCompletedAt = completed ? new Date() : null;
 
@@ -820,11 +854,13 @@ export function useCompleteTask() {
       // "log completion on today" move (see mutationFn) in the optimistic
       // cache, and remember the original day so undo can restore it.
       let originalScheduledDate = previousTask?.scheduledDate ?? null;
+      let originalSeriesId = previousTask?.seriesId ?? null;
       if (!previousTask) {
         for (const [, list] of previousQueries) {
           const found = list?.find((t) => t.id === id);
           if (found) {
             originalScheduledDate = found.scheduledDate;
+            originalSeriesId = found.seriesId;
             break;
           }
         }
@@ -832,7 +868,10 @@ export function useCompleteTask() {
 
       const today = format(new Date(), "yyyy-MM-dd");
       const movedFromDate =
-        completed && originalScheduledDate && originalScheduledDate !== today
+        completed &&
+        !originalSeriesId &&
+        originalScheduledDate &&
+        originalScheduledDate !== today
           ? originalScheduledDate
           : null;
 
@@ -880,10 +919,13 @@ export function useCompleteTask() {
         }
       );
 
+      syncTaskCompletionInTimeBlocks(queryClient, id, optimisticCompletedAt);
+
       return {
         previousTask,
         previousQueries,
         previousInfiniteQueries,
+        previousTimeBlockQueries,
         id,
         movedFromDate,
       };
@@ -899,6 +941,9 @@ export function useCompleteTask() {
         queryClient.setQueryData(queryKey, data);
       });
       context?.previousInfiniteQueries?.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
+      context?.previousTimeBlockQueries?.forEach(([queryKey, data]) => {
         queryClient.setQueryData(queryKey, data);
       });
       toast({

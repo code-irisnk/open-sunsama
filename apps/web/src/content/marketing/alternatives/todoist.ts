@@ -56,7 +56,7 @@ export const extras: AlternativeExtras = { verdict, giveUps };
 
 export default defineMarketingPage({
   path: "/alternative/todoist",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "Todoist Alternative: Open Source, With Time Blocking",
     description:
@@ -70,7 +70,7 @@ export default defineMarketingPage({
     title: "The open-source Todoist alternative",
     accent: "Todoist alternative",
     answer:
-      "Open Sunsama is an open-source Todoist alternative that plans when, not just what. Drag tasks onto your calendar next to your meetings, and let any AI agent help. The code is public, so you can self-host it.",
+      "Open Sunsama is an open-source Todoist alternative with 51 MCP tools, 2-way sync across 3 calendars (Google, Outlook and iCloud), and a board of days for time blocking. Drag tasks onto your calendar next to your meetings, or self-host with 1 Docker Compose command.",
     media: {
       clip: "time-block",
       alt: "A task dragged from the list onto Open Sunsama's day calendar, then resized to fit",

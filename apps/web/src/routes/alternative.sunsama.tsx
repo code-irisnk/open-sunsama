@@ -35,7 +35,7 @@ const HERO: PageHeroContent = {
   title: "The open-source Sunsama alternative",
   accent: "Sunsama alternative",
   answer:
-    "Open Sunsama is an open-source daily planner that works like Sunsama and connects to any AI agent. Plan your day on a board, time-block your calendar, and let Claude, ChatGPT or Cursor help. The code is public, and you can run it on your own server.",
+    "Open Sunsama is an open-source Sunsama alternative with 47 MCP tools for Claude, ChatGPT or Cursor and 2-way sync across 3 calendars (Google, Outlook and iCloud). Plan your day on a board, time-block your calendar, and self-host with 1 Docker Compose command.",
   media: { video: "tour" },
   secondary: { label: "View on GitHub", href: GITHUB_URL },
 };
@@ -401,7 +401,7 @@ export default function AlternativeSunsamaPage() {
 
       <ComparisonSection
         id="compare"
-        heading="Open Sunsama vs Sunsama, feature by feature"
+        heading="How does Open Sunsama compare to Sunsama?"
         lead="Same daily loop. Sunsama has more guidance and integrations. Open Sunsama gives you the code, the API and the server."
         columns={["Open Sunsama", "Sunsama"]}
         rows={FEATURE_ROWS}

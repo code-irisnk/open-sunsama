@@ -8,7 +8,7 @@ import { defineMarketingPage } from "../types";
 
 export default defineMarketingPage({
   path: "/features/kanban",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "Kanban Board for Daily Planning, One Column a Day",
     description:
@@ -22,7 +22,7 @@ export default defineMarketingPage({
     title: "The kanban board for daily planning",
     accent: "for daily planning",
     answer:
-      "Open Sunsama is a personal kanban app where each day is a column. Drag tasks from your backlog into Today, see how many hours you planned, and move the rest of the week in seconds.",
+      "Open Sunsama is a personal kanban app where each day is 1 column, with 4 priority levels (P0–P3) and 51 MCP tools. Drag tasks from your backlog into Today, see total planned minutes, and reschedule your week in seconds.",
     media: {
       clip: "plan-day",
       alt: "Tasks dragged from the backlog into the Today column of the Open Sunsama board",
@@ -143,7 +143,7 @@ export default defineMarketingPage({
       heading: "Your AI agent can move cards on the board for you",
       lead: "Connect Claude, ChatGPT, Cursor or any MCP client with one URL. Your agent reads the board and moves tasks between days, just like you do.",
       body: [
-        "Open Sunsama has a hosted MCP server with 47 tools. Your agent can list a day, create tasks, reorder them and schedule them to another day or the backlog.",
+        "Open Sunsama has a hosted MCP server with 51 tools. Your agent can list a day, create tasks, reorder them and schedule them to another day or the backlog.",
         "Every change shows up live on your board. If you don't like a move, drag the card back.",
       ],
       prompts: [
@@ -157,7 +157,7 @@ export default defineMarketingPage({
       links: [
         { label: "Claude setup", href: "/docs/mcp/claude" },
         { label: "ChatGPT setup", href: "/docs/mcp/chatgpt" },
-        { label: "All 47 tools", href: "/features/ai-integration" },
+        { label: "All 51 tools", href: "/features/ai-integration" },
       ],
     },
     {

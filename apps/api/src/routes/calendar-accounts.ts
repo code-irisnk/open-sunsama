@@ -16,6 +16,7 @@ import {
 } from '@open-sunsama/database';
 import { NotFoundError } from '@open-sunsama/utils';
 import { auth, requireScopes, type AuthVariables } from '../middleware/auth.js';
+import { isDatabaseError } from '../middleware/error.js';
 import { calendarAccountIdParamSchema } from '../validation/calendar.js';
 import {
   getProvider,
@@ -263,7 +264,7 @@ calendarAccountsRouter.post(
               );
             })();
 
-      await deleteRemovedEvents(userId, syncResult.perCalendar);
+      await deleteRemovedEvents(userId, syncResult.perCalendar, syncOptions);
       await upsertEvents(userId, syncResult.perCalendar);
       await updateSyncStatus(id, 'idle', syncResult.nextSyncToken);
 
@@ -293,7 +294,10 @@ calendarAccountsRouter.post(
       });
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-      await updateSyncStatus(id, 'error', null, errorMessage);
+      const safeMessage = isDatabaseError(err)
+        ? 'Calendar sync failed due to an internal database error.'
+        : errorMessage;
+      await updateSyncStatus(id, 'error', null, safeMessage);
       console.error(`[Calendar Sync] Error syncing account ${id}: ${errorMessage}`);
 
       // Surface auth failures with the same shape the per-event
@@ -315,7 +319,7 @@ calendarAccountsRouter.post(
 
       return c.json({
         success: false,
-        error: { code: 'SYNC_ERROR', message: errorMessage },
+        error: { code: 'SYNC_ERROR', message: safeMessage },
       }, 500);
     }
   }

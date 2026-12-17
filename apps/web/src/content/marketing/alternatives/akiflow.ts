@@ -59,7 +59,7 @@ export const extras: AlternativeExtras = { verdict, giveUps };
 
 export default defineMarketingPage({
   path: "/alternative/akiflow",
-  updated: "2026-09-24",
+  updated: "2026-12-14",
   seo: {
     title: "Akiflow Alternative: Open Source, Built for AI Agents",
     description:
@@ -73,7 +73,7 @@ export default defineMarketingPage({
     title: "The open-source Akiflow alternative",
     accent: "Akiflow alternative",
     answer:
-      "Open Sunsama is an open-source Akiflow alternative. Plan your day on a board, drag tasks onto your calendar, and let Claude, ChatGPT or any AI agent help. The code is public, so you can self-host it.",
+      "Open Sunsama is an open-source Akiflow alternative with 51 MCP tools for Claude, ChatGPT or Cursor and 2-way sync across 3 calendars (Google, Outlook and iCloud). Plan your day on a board, drag tasks onto your calendar, and self-host with 1 Docker Compose command.",
     media: {
       clip: "plan-day",
       alt: "Tasks dragged from the backlog into Today on Open Sunsama's board of days",
@@ -159,7 +159,7 @@ export default defineMarketingPage({
       body: [
         "Akiflow has its own MCP connector now, and it works well. It launched in June 2026 and comes with the Pro plan.",
         "The difference is what sits behind the URL. Open Sunsama's code is public, so your agent can read it and even add the feature you want. You can run all of it, agent access included, on your own server.",
-        "Your agent gets 47 tools. It can read your calendar events but can't change them. It adds and moves your tasks and time blocks.",
+        "Your agent gets 51 tools. It can read your calendar events but can't change them. It adds and moves your tasks and time blocks.",
       ],
       prompts: [
         "Here are my Slack to-dos. Turn them into tasks for this week.",
@@ -218,7 +218,7 @@ export default defineMarketingPage({
         {
           feature: "MCP server for AI agents",
           cells: [
-            { mark: "yes", text: "Hosted, 47 tools" },
+            { mark: "yes", text: "Hosted, 51 tools" },
             { mark: "yes", text: "Hosted, 19 actions" },
           ],
         },

@@ -61,16 +61,21 @@ interface RawTimeBlock {
  * Transform raw API response to TimeBlock with proper Date fields
  * Combines date + startTime/endTime into full ISO datetime strings
  */
-function transformTimeBlock(raw: RawTimeBlock): TimeBlock {
+export function transformTimeBlock(raw: RawTimeBlock): TimeBlock {
   // Combine date (YYYY-MM-DD) with time (HH:mm) to create full datetime
   // Use local time interpretation (not UTC)
   const startDateTime = `${raw.date}T${raw.startTime}:00`;
   const endDateTime = `${raw.date}T${raw.endTime}:00`;
-  
+  const rawTaskCompletedAt =
+    raw.task && typeof raw.task === 'object' && 'completedAt' in raw.task
+      ? (raw.task as { completedAt?: string | Date | null }).completedAt
+      : undefined;
+
   return {
     id: raw.id,
     userId: raw.userId,
     taskId: raw.taskId,
+    taskCompletedAt: rawTaskCompletedAt ? new Date(rawTaskCompletedAt) : null,
     title: raw.title,
     startTime: new Date(startDateTime),
     endTime: new Date(endDateTime),

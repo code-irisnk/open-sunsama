@@ -11,6 +11,7 @@ import {
   differenceInMinutes,
   addMinutes,
 } from "date-fns";
+import { Check } from "lucide-react";
 import type { CalendarEvent, TimeBlock, WorkSession } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
 import { declinedEventClass } from "@/lib/declined-event";
@@ -25,6 +26,7 @@ import {
   snapToInterval,
 } from "@/hooks/useCalendarDnd";
 import { layoutOverlappingItems, type LayoutResult } from "./event-layout";
+import { isTimeBlockCompleted } from "./time-block";
 import {
   WorkSessionBlock,
   sessionsOnDay,
@@ -223,7 +225,7 @@ function MultiDayEvent({
     <div
       data-external-event
       className={cn(
-        "absolute z-5 my-0.5 rounded border-l-2 hover:brightness-90 hover:z-15 transition-all overflow-hidden px-1 py-0.5",
+        "absolute z-5 my-0.5 rounded border-l-2 hover:brightness-90 hover:z-15 transition-all overflow-hidden px-1 py-0.5 select-none",
         cursor,
         isDragging && "opacity-50",
         declinedEventClass(event)
@@ -334,12 +336,15 @@ function MultiDayBlock({
   const leftPct = (100 / layout.columnCount) * layout.lane;
   const continuesAcrossDay = startTime < dayStart || endTime > dayEnd;
   const showResizeHandles = !!onMouseDownResize && !continuesAcrossDay;
+  const isCompleted = isTimeBlockCompleted(block);
 
   return (
     <div
       data-time-block
+      data-completed={isCompleted ? "true" : undefined}
       className={cn(
-        "absolute z-10 my-0.5 rounded hover:brightness-90 hover:z-20 transition-all overflow-hidden px-1 py-0.5",
+        "absolute z-10 my-0.5 rounded hover:brightness-90 hover:z-20 transition-all overflow-hidden px-1 py-0.5 select-none",
+        isCompleted && !isDragging && "opacity-55 hover:opacity-75",
         isDragging
           ? "cursor-grabbing opacity-50"
           : onMouseDownDrag
@@ -366,7 +371,7 @@ function MultiDayBlock({
       }}
       role="button"
       tabIndex={0}
-      aria-label={`${block.title} at ${format(startTime, timePattern())}`}
+      aria-label={`${isCompleted ? "Completed: " : ""}${block.title} at ${format(startTime, timePattern())}`}
     >
       {showResizeHandles && (
         <div
@@ -388,9 +393,24 @@ function MultiDayBlock({
           className="absolute bottom-0 left-0 right-0 h-1 cursor-ns-resize hover:bg-white/20 rounded-b"
         />
       )}
-      <p className="truncate text-[10px] font-semibold leading-tight">
-        {block.title}
-      </p>
+      <div className="flex min-w-0 items-center gap-1">
+        {isCompleted && (
+          <span
+            aria-hidden="true"
+            className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white ring-1 ring-white/40"
+          >
+            <Check className="h-2 w-2" strokeWidth={3} />
+          </span>
+        )}
+        <p
+          className={cn(
+            "min-w-0 truncate text-[10px] font-semibold leading-tight",
+            isCompleted && "line-through"
+          )}
+        >
+          {block.title}
+        </p>
+      </div>
       {height >= 28 && (
         <p className="truncate text-[9px] text-white/80">
           {format(startTime, timePatternNoPeriod())}–{format(endTime, timePattern())}

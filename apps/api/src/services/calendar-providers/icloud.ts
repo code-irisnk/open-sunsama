@@ -17,6 +17,7 @@ import {
 } from './index';
 import {
   buildVCalendar,
+  normalizeCalDavColor,
   parseCalDavEvent,
   parseCalDavEventWithRaw,
 } from './icloud-helpers';
@@ -93,7 +94,7 @@ export async function listCalDavCalendars(
   return calendars.map((cal: DAVCalendar) => ({
     externalId: cal.url,
     name: typeof cal.displayName === 'string' ? cal.displayName : 'Unnamed Calendar',
-    color: cal.calendarColor ?? null,
+    color: normalizeCalDavColor(cal.calendarColor),
     isReadOnly: false,
   }));
 }

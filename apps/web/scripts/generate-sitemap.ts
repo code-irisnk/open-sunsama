@@ -27,7 +27,7 @@ interface SitemapEntry {
 // Static pages with their priorities
 const STATIC_PAGES: SitemapEntry[] = [
   // Core Pages (priority 1.0)
-  { loc: "/", lastmod: "", changefreq: "weekly", priority: 1.0 },
+  { loc: "/", lastmod: "2026-12-13", changefreq: "weekly", priority: 1.0 },
   { loc: "/download", lastmod: "", changefreq: "weekly", priority: 1.0 },
   { loc: "/blog", lastmod: "", changefreq: "weekly", priority: 1.0 },
   { loc: "/docs", lastmod: "", changefreq: "weekly", priority: 0.9 },
@@ -35,7 +35,7 @@ const STATIC_PAGES: SitemapEntry[] = [
   // Landing Pages (priority 0.9)
   {
     loc: "/alternative/sunsama",
-    lastmod: "",
+    lastmod: "2026-12-07",
     changefreq: "weekly",
     priority: 0.9,
   },

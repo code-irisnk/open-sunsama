@@ -156,3 +156,22 @@ export function videoObjectJsonLd(video: VideoMedia) {
     contentUrl: absolute(video.mp4),
   };
 }
+
+export interface WebPageInput {
+  title: string;
+  description: string;
+  path: string;
+  dateModified: string;
+}
+
+export function webPageJsonLd(page: WebPageInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    description: page.description,
+    url: absolute(page.path),
+    dateModified: page.dateModified,
+    inLanguage: "en",
+  };
+}

@@ -68,6 +68,8 @@ interface ExternalEventProps {
   onTouchStart?: (e: React.TouchEvent) => void;
   onTouchMove?: (e: React.TouchEvent) => void;
   onTouchEnd?: (e: React.TouchEvent) => void;
+  onTouchCancel?: (e: React.TouchEvent) => void;
+  onTouchResizeStart?: (e: React.TouchEvent, edge: "top" | "bottom") => void;
   /**
    * Visual-only "this chip is currently being dragged on touch".
    * The mobile drag hook sets this; the chip uses it to apply
@@ -116,6 +118,8 @@ export function ExternalEvent({
   onTouchStart,
   onTouchMove,
   onTouchEnd,
+  onTouchCancel,
+  onTouchResizeStart,
   isTouchDragging = false,
   className,
 }: ExternalEventProps) {
@@ -166,7 +170,7 @@ export function ExternalEvent({
     // a move-event drag. The DnD hook tracks `justEndedDrag` to
     // suppress the trailing click when the mouse actually moved.
     if (!onDragStart) return;
-    if ((e.target as HTMLElement).dataset.resize) return;
+    if ((e.target as HTMLElement).closest?.("[data-resize]")) return;
     onDragStart(e);
   };
 
@@ -228,6 +232,10 @@ export function ExternalEvent({
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
+            onTouchCancel={onTouchCancel}
+            onContextMenu={(e) => {
+              if (onTouchStart) e.preventDefault();
+            }}
             role="button"
             tabIndex={0}
             aria-label={`Calendar event: ${event.title} from ${format(startTime, timePattern())} to ${format(endTime, timePattern())}`}
@@ -239,23 +247,57 @@ export function ExternalEvent({
             }}
           >
             {/* Top resize handle — only when editable. Tagged with
-                `data-resize` so the body's mousedown bails out. */}
-            {onResizeStart && !continuesFromPriorDay && (
+                `data-resize` so the body's mousedown/touchstart bails out. */}
+            {(onResizeStart || onTouchResizeStart) && !continuesFromPriorDay && (
               <div
                 data-resize="top"
                 title="Drag to change start time"
-                onMouseDown={handleTopResize}
-                className="absolute top-0 left-0 right-0 z-20 h-2 cursor-ns-resize hover:bg-foreground/10 rounded-t-md"
-              />
+                onMouseDown={onResizeStart ? handleTopResize : undefined}
+                onTouchStart={
+                  onTouchResizeStart
+                    ? (e) => {
+                        e.stopPropagation();
+                        onTouchResizeStart(e, "top");
+                      }
+                    : undefined
+                }
+                className={cn(
+                  "absolute top-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-foreground/10 rounded-t-md",
+                  onTouchResizeStart
+                    ? "h-3.5 -mt-1.5 touch-none flex items-center justify-center"
+                    : "h-2"
+                )}
+              >
+                {onTouchResizeStart && (
+                  <span className="h-0.5 w-6 rounded-full bg-foreground/25" />
+                )}
+              </div>
             )}
             {/* Bottom resize handle */}
-            {onResizeStart && !continuesToNextDay && (
+            {(onResizeStart || onTouchResizeStart) && !continuesToNextDay && (
               <div
                 data-resize="bottom"
                 title="Drag to change end time"
-                onMouseDown={handleBottomResize}
-                className="absolute bottom-0 left-0 right-0 z-20 h-2 cursor-ns-resize hover:bg-foreground/10 rounded-b-md"
-              />
+                onMouseDown={onResizeStart ? handleBottomResize : undefined}
+                onTouchStart={
+                  onTouchResizeStart
+                    ? (e) => {
+                        e.stopPropagation();
+                        onTouchResizeStart(e, "bottom");
+                      }
+                    : undefined
+                }
+                className={cn(
+                  "absolute bottom-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-foreground/10 rounded-b-md",
+                  onTouchResizeStart
+                    ? "h-3.5 -mb-1.5 touch-none flex items-center justify-center"
+                    : "h-2"
+                )}
+              >
+                {onTouchResizeStart && (
+                  <span className="h-0.5 w-6 rounded-full bg-foreground/25" />
+                )}
+              </div>
             )}
             {/* Content */}
             <div

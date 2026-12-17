@@ -130,6 +130,11 @@ export function useCreateTaskSeries() {
       queryClient.invalidateQueries({ queryKey: taskKeys.lists() });
       // The kanban range prefetch lives outside lists(); refresh it too.
       queryClient.invalidateQueries({ queryKey: taskKeys.rangeAll() });
+      if (result.firstInstance?.id) {
+        queryClient.invalidateQueries({
+          queryKey: taskKeys.detail(result.firstInstance.id),
+        });
+      }
 
       toast({
         title: "Recurring task created",
